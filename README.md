@@ -92,36 +92,17 @@ CREATE TABLE transactions (
 
 **Список всех транзакций:**
 ```bash
-curl http://localhost:3002/api/transactions
+Invoke-RestMethod -Uri "http://localhost:3002/api/transactions?type=expense&dateFrom=2025-11-01&dateTo=2025-11-30"
 ```
 
-**Фильтр: только расходы за ноябрь 2025:**
+**Фильтр: только расходы за ноябрь 2026:**
 ```bash
-curl "http://localhost:3002/api/transactions?type=expense&dateFrom=2025-11-01&dateTo=2025-11-30"
-```
-
-**Создать доход:**
-```bash
-curl -X POST http://localhost:3002/api/transactions \
-  -H "Content-Type: application/json" \
-  -d '{"type":"income","amount":50000,"category":"Зарплата","date":"2025-12-05","description":"Аванс"}'
-```
-
-**Обновить:**
-```bash
-curl -X PUT http://localhost:3002/api/transactions/1 \
-  -H "Content-Type: application/json" \
-  -d '{"amount":90000}'
-```
-
-**Удалить:**
-```bash
-curl -X DELETE http://localhost:3002/api/transactions/1
+curl.exe "http://localhost:3002/api/stats?dateFrom=2025-11-01&dateTo=2026-11-30"
 ```
 
 **Статистика:**
-```bash
-curl "http://localhost:3002/api/stats?dateFrom=2025-11-01&dateTo=2025-12-31"
+```
+bashInvoke-RestMethod -Uri "http://localhost:3002/api/stats?dateFrom=2025-11-01&dateTo=2025-12-31"
 ```
 
 ---
