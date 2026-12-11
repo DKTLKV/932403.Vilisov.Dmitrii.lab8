@@ -225,7 +225,6 @@ async function loadCategories() {
       .map((c) => `<option value="${escapeHtml(c)}">`)
       .join('');
   } catch {
-    // не критично
   }
 }
 

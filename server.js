@@ -9,7 +9,6 @@ const PORT = process.env.PORT || 3002;
 const DB_PATH = path.join(__dirname, 'db', 'budget.db');
 const INIT_SQL = path.join(__dirname, 'db', 'init.sql');
 
-// ---------- Middleware ----------
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
@@ -23,7 +22,6 @@ const db = new sqlite3.Database(DB_PATH, (err) => {
   console.log('Подключение к SQLite успешно');
 });
 
-// Включаем foreign keys и инициализируем схему при старте
 db.serialize(() => {
   const sql = fs.readFileSync(INIT_SQL, 'utf8');
   db.exec(sql, (err) => {
@@ -35,9 +33,7 @@ db.serialize(() => {
   });
 });
 
-// ---------- Вспомогательные функции ----------
 
-/* Валидация тела транзакции */
 function validateTransaction(body, isUpdate = false) {
   const errors = [];
 
@@ -71,10 +67,6 @@ function validateTransaction(body, isUpdate = false) {
 
 // ---------- API ----------
 
-/**
- * GET /api/transactions
- * Параметры query: type, dateFrom, dateTo, category, limit, offset
- */
 app.get('/api/transactions', (req, res) => {
   const { type, dateFrom, dateTo, category, limit = 100, offset = 0 } = req.query;
 
@@ -110,7 +102,6 @@ app.get('/api/transactions', (req, res) => {
   });
 });
 
-/** GET /api/transactions/:id */
 app.get('/api/transactions/:id', (req, res) => {
   const id = Number(req.params.id);
   if (!id) return res.status(400).json({ error: 'Некорректный id' });
@@ -125,7 +116,6 @@ app.get('/api/transactions/:id', (req, res) => {
   });
 });
 
-/** POST /api/transactions */
 app.post('/api/transactions', (req, res) => {
   const errors = validateTransaction(req.body);
   if (errors.length) {
@@ -155,7 +145,6 @@ app.post('/api/transactions', (req, res) => {
   });
 });
 
-/** PUT /api/transactions/:id */
 app.put('/api/transactions/:id', (req, res) => {
   const id = Number(req.params.id);
   if (!id) return res.status(400).json({ error: 'Некорректный id' });
@@ -165,7 +154,6 @@ app.put('/api/transactions/:id', (req, res) => {
     return res.status(400).json({ error: 'Ошибка валидации', details: errors });
   }
 
-  // Сначала проверяем существование
   db.get('SELECT * FROM transactions WHERE id = ?', [id], (err, existing) => {
     if (err) {
       console.error(err);
@@ -197,7 +185,6 @@ app.put('/api/transactions/:id', (req, res) => {
   });
 });
 
-/** DELETE /api/transactions/:id */
 app.delete('/api/transactions/:id', (req, res) => {
   const id = Number(req.params.id);
   if (!id) return res.status(400).json({ error: 'Некорректный id' });
@@ -214,11 +201,7 @@ app.delete('/api/transactions/:id', (req, res) => {
   });
 });
 
-/**
- * GET /api/stats
- * Возвращает баланс, суммы по типам и агрегацию по категориям
- * Query: dateFrom, dateTo, type
- */
+
 app.get('/api/stats', (req, res) => {
   const { dateFrom, dateTo, type } = req.query;
 
@@ -284,7 +267,6 @@ app.get('/api/stats', (req, res) => {
   });
 });
 
-/** GET /api/categories — список уникальных категорий */
 app.get('/api/categories', (req, res) => {
   db.all(
     'SELECT DISTINCT category FROM transactions ORDER BY category',
@@ -299,18 +281,15 @@ app.get('/api/categories', (req, res) => {
   );
 });
 
-// ---------- Fallback для SPA ----------
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// ---------- Обработка ошибок ----------
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ error: 'Внутренняя ошибка сервера' });
 });
 
-// ---------- Запуск ----------
 app.listen(PORT, () => {
   console.log(`Сервер запущен: http://localhost:${PORT}`);
 });
