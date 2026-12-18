@@ -22,6 +22,20 @@
 - **Backend**: Node.js, Express, SQLite3
 - **Frontend**: HTML5, CSS3, JavaScript (ES6+)
 
+## Запуск
+
+```bash
+npm install
+npm start
+```
+
+После запуска в консоли появится сообщение:
+```
+Сервер запущен на http://localhost:3002
+```
+
+Приложение доступно по адресу: <http://localhost:3001>
+
 ## Скриншоты работы приложения
 
 <img width="1086" height="876" alt="image" src="https://github.com/user-attachments/assets/552a3f94-ddbb-45ce-ae4f-fd7d0fb018f5" />
