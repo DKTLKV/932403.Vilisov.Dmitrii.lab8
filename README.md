@@ -24,11 +24,11 @@
 
 ## Скриншоты работы приложения
 
-![Главная страница: список транзакций и сводная статистика]<img width="1086" height="876" alt="image" src="https://github.com/user-attachments/assets/552a3f94-ddbb-45ce-ae4f-fd7d0fb018f5" />
-*Рис. 1. Главный экран со списком транзакций и балансом*
+<img width="1086" height="876" alt="image" src="https://github.com/user-attachments/assets/552a3f94-ddbb-45ce-ae4f-fd7d0fb018f5" />
+*Скриншот 1. Главный экран со списком транзакций и балансом*
 
-![Модальное окно добавления новой транзакции]<img width="1457" height="855" alt="image" src="https://github.com/user-attachments/assets/71b86c15-39c0-4074-b8f8-3404c74a8c8b" />
-*Рис. 2. Модальное окно создания записи с валидацией полей*
+<img width="1457" height="855" alt="image" src="https://github.com/user-attachments/assets/71b86c15-39c0-4074-b8f8-3404c74a8c8b" />
+*Скриншот 2. Модальное окно создания записи с валидацией полей*
 
 
 
